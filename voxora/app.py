@@ -28,6 +28,8 @@ from voxora.theme import (
 )
 
 MAX_CHARACTERS = 5000
+ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
+LOGO_ASSET = "voxora_logo.jpg"
 
 
 class VoxoraApp:
@@ -227,6 +229,7 @@ class VoxoraApp:
         self.page.window.height = 780
         self.page.window.min_width = 500
         self.page.window.min_height = 600
+        self.page.window.icon = str(ASSETS_DIR / LOGO_ASSET)
 
     def _build_tone_chips(self) -> list[ft.Control]:
         chips: list[ft.Control] = []
@@ -265,17 +268,26 @@ class VoxoraApp:
 
     def _build_header(self) -> ft.Control:
         logo = ft.Container(
-            width=42,
-            height=42,
-            border_radius=ft.BorderRadius.all(AppRadius.MD),
-            alignment=ft.Alignment.CENTER,
-            gradient=ft.LinearGradient(
-                begin=ft.Alignment.TOP_LEFT,
-                end=ft.Alignment.BOTTOM_RIGHT,
-                colors=[AppColors.PRIMARY_PURPLE, AppColors.PRIMARY_PURPLE_DARK],
+            width=50,
+            height=50,
+            border_radius=ft.BorderRadius.all(AppRadius.MD + 2),
+            clip_behavior=ft.ClipBehavior.ANTI_ALIAS,
+            border=ft.Border.all(
+                1, ft.Colors.with_opacity(0.45, AppColors.SECONDARY_PURPLE)
             ),
             shadow=AppShadows.purple_glow(0.35, 18),
-            content=ft.Icon(ft.Icons.GRAPHIC_EQ, color=AppColors.TEXT_PRIMARY, size=23),
+            content=ft.Image(
+                src=LOGO_ASSET,
+                width=50,
+                height=50,
+                fit=ft.BoxFit.COVER,
+                scale=1.22,
+                error_content=ft.Icon(
+                    ft.Icons.GRAPHIC_EQ,
+                    color=AppColors.TEXT_PRIMARY,
+                    size=24,
+                ),
+            ),
         )
 
         status_badge = ft.Container(
@@ -734,4 +746,4 @@ def run_app() -> None:
     def main(page: ft.Page) -> None:
         VoxoraApp(page)
 
-    ft.run(main)
+    ft.run(main, assets_dir=str(ASSETS_DIR))
