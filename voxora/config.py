@@ -14,7 +14,7 @@ load_dotenv(PROJECT_ROOT / ".env")
 SUPPORTED_DOCUMENT_EXTENSIONS: tuple[str, ...] = ("pdf", "docx", "doc", "txt")
 
 API_BASE_URL = "https://api.gapgpt.ir/v1"
-API_KEY = os.getenv("API_KEY", "")
+API_KEY = os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY", "")
 
 TTS_MODEL = "gpt-4o-mini-tts"
 LLM_MODEL = "gpt-4o-mini"
