@@ -2,8 +2,15 @@
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+
 API_BASE_URL = "https://api.gapgpt.ir/v1"
-API_KEY = "sk-qVF6Tj3PG7mVeh6PaNTEHgOFHPcDf1Kpk0MSIlCdci2j5x3Y"
+API_KEY = os.getenv("API_KEY", "")
 
 TTS_MODEL = "gpt-4o-mini-tts"
 LLM_MODEL = "gpt-4o-mini"
