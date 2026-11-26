@@ -7,7 +7,11 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+load_dotenv(PROJECT_ROOT / ".env")
+
+SUPPORTED_DOCUMENT_EXTENSIONS: tuple[str, ...] = ("pdf", "docx", "doc", "txt")
 
 API_BASE_URL = "https://api.gapgpt.ir/v1"
 API_KEY = os.getenv("API_KEY", "")
